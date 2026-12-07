@@ -18,12 +18,13 @@ static int is_matching_request(struct arp_packet *frame, t_ctx *data) {
         return 0;
     if (ft_memcmp(frame->spa, data->tgt_ip, 4) != 0)
         return 0;
-    if (ft_memcmp(frame->sha, data->tgt_mac, 6) != 0)
+    if (ft_memcmp(frame->spa, data->tgt_mac, 6) != 0)
         return 0;
     if (ft_memcmp(frame->tpa, data->src_ip, 4) != 0)
         return 0;
     return 1;
 }
+
 
 int wait_for_arp_request(int sock_fd, t_ctx *data) {
     uint8_t             buf[ETH_FRAME_LEN];
@@ -32,15 +33,16 @@ int wait_for_arp_request(int sock_fd, t_ctx *data) {
 
     while (1) {
         bytes = recvfrom(sock_fd, buf, ETH_FRAME_LEN, 0, NULL, NULL);
-        if (bytes == -1)
-	    {
+        if (bytes == -1) {
 		    printf("ft_malcolm: recvfrom: %s\n", strerror(errno));
 		    return (-1);
 	    }
-        if((size_t)bytes < sizeof(struct arp_packet)) 
+
+        if((size_t)bytes < (sizeof(struct eth_header) + sizeof(struct arp_packet))) 
             continue;
 
-        frame = (struct arp_packet*)&buf;
+        frame = (struct arp_packet*)(buf + sizeof(struct eth_header));
+
         if (is_matching_request(frame, data)) {
             print_request_info(frame);
             break;
