@@ -17,6 +17,10 @@ void	debug_print_struct(t_ctx *data)
 }
 
 int main (int c, char **args) {
+
+    t_ctx data;
+    int sock_fd;
+
     if (c != 5) {
         printf("ft_malcolm: error: bad input arguments!\n");
         printf("Example:  ./ft_malcolm 10.12.35.255 ff:bb:ff:ff:ee:ff 10.12.10.22 10:dd:a1:ee:bb:ea\n");
@@ -28,7 +32,8 @@ int main (int c, char **args) {
         return 1;
     }
 
-    t_ctx data;
+    setup_signal();
+
     ft_bzero(&data, sizeof(t_ctx));
 
     if (parse_arguments(&data, args) == -1) 
@@ -37,10 +42,15 @@ int main (int c, char **args) {
     if (get_interface(&data) == -1)
         return 1;
 
-    int sock_fd = create_arp_socket();
+    sock_fd = create_arp_socket();
     if (sock_fd == -1) return 1;
-    wait_for_arp_request(sock_fd, &data);
 
-    debug_print_struct(&data);
+    wait_for_arp_request(sock_fd, &data);
+    
+    if (send_arp_reply(sock_fd, &data) == -1)
+        return 1;
+
+    // debug_print_struct(&data);
+    // close(sock_fd);
     return 0;
 }

@@ -13,6 +13,8 @@
 # include <arpa/inet.h>
 # include <string.h>
 # include <errno.h>
+# define _POSIX_C_SOURCE 200809L
+# include <signal.h>
 
 struct eth_header {
     uint8_t  dst_mac[6];   // destination MAC (where the frame goes)
@@ -48,11 +50,13 @@ typedef struct s_ctx {
     uint8_t       tgt_ip[4];        // arg 3 — the victim's IP
 } t_ctx;
 
-// volatile sig_atomic_t  g_stop = 0;   // set to 1 by the SIGINT handler
+extern volatile sig_atomic_t g_stop;
 
 int parse_arguments(t_ctx *data, char **args);
 int get_interface(t_ctx *data);
 int wait_for_arp_request(int sock_fd, t_ctx *data);
 int create_arp_socket();
+int send_arp_reply(int sock_fd, t_ctx *data);
+int setup_signal();
 
 #endif
