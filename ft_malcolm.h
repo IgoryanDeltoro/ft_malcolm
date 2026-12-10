@@ -3,18 +3,14 @@
 # define ETH_ALEN 6
 # include "./libft/libft.h"
 # include <linux/if_packet.h>
-# include <sys/types.h>
 # include <ifaddrs.h>
-# include <linux/if_ether.h>
 # include <netinet/if_ether.h>
-# include <stdio.h>
 # include <net/if.h>
-# include <sys/socket.h>
 # include <arpa/inet.h>
-# include <string.h>
 # include <errno.h>
-# define _POSIX_C_SOURCE 200809L
 # include <signal.h>
+
+# define _POSIX_C_SOURCE 200809L
 
 struct eth_header {
     uint8_t  dst_mac[6];   // destination MAC (where the frame goes)
@@ -58,5 +54,8 @@ int wait_for_arp_request(int sock_fd, t_ctx *data);
 int create_arp_socket();
 int send_arp_reply(int sock_fd, t_ctx *data);
 int setup_signal();
+void error_message(int err, char *errMsg, char *errReason);
+void print_request_info(struct arp_packet *pkt);
+void debug_print_arp_frame(const struct arp_frame *frame);
 
 #endif

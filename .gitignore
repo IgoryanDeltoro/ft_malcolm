@@ -1,4 +1,10 @@
+libft/*.o
+libft/*.out
+libft/*.a
+
 *.o
 *.out
 *.a
 vscode/
+
+ft_malcolm

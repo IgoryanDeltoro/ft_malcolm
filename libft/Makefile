@@ -21,13 +21,13 @@ BONUS	=	ft_lstadd_back_bonus.c ft_lstadd_front_bonus.c ft_lstclear_bonus.c \
 OBJ	= $(SRC:.c=.o)
 BONUS_OBJ = $(BONUS:.c=.o)
 
+all: $(NAME)
+
 $(NAME): $(OBJ)
 	$(AR) $(NAME) $(OBJ)
 
 .c.o:
 	$(CC) $(CFLAGS) -c $< -o $@
-
-all: $(NAME)
 
 bonus: $(OBJ) $(BONUS_OBJ)
 	$(AR) $(NAME) $(OBJ) $(BONUS_OBJ)

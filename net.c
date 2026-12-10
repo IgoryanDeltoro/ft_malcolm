@@ -1,5 +1,4 @@
 #include "ft_malcolm.h"
-//socket+iface
 
 static int is_valid_iface(struct ifaddrs *ifa) {
     if (!ifa->ifa_name || !ifa->ifa_addr)
@@ -15,7 +14,7 @@ int get_interface(t_ctx *data) {
     struct ifaddrs *ifaddr;
 
     if (getifaddrs(&ifaddr) == -1) {
-        printf("Error: while getting interfaces\n");
+        error_message(errno, NULL, NULL);
         return -1;
     }
 
@@ -41,7 +40,7 @@ int create_arp_socket() {
     
     sock_fd = socket(AF_PACKET, SOCK_RAW, htons(ETH_P_ARP));
     if (sock_fd == -1) {
-        perror("ft_malcolm: socket: \n");
+        error_message(errno, NULL,NULL);
         return -1;
     }
 

@@ -3,29 +3,38 @@ CFLAGS = -Wall -Wextra -Werror
 CC = cc -g
 RM = rm -rf
 
+LIBFT_DIR = ./libft
+LIBFT = $(LIBFT_DIR)/libft.a
+INCLUDES = -I$(LIBFT_DIR)
+LDFLAGS = -L$(LIBFT_DIR) -lft
+
 SRC =  	main.c \
-		utils.c \
 		args.c \
 		arp.c \
 		net.c \
+		message.c \
 		signals.c \
-		utils.c
 
 OBJ = $(SRC:%.c=%.o)
 
 all: $(NAME)
 
-$(NAME): $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) ./libft/libft.a -o $(NAME) 
+$(LIBFT):
+	$(MAKE) -C $(LIBFT_DIR)
+
+$(NAME): $(LIBFT) $(OBJ)
+	$(CC) $(CFLAGS) $(OBJ) $(LDFLAGS) -o $(NAME) 
 
 %.o: %.c
-	$(CC) $(CFLAGS) -c $<  -o $@
+	$(CC) $(CFLAGS) $(INCLUDES) -c $<  -o $@
 
 clean:
 	$(RM) $(OBJ)
+	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
 	$(RM) $(NAME)
+	$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
