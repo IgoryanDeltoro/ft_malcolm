@@ -1,10 +1,21 @@
-libft/*.o
-libft/*.out
-libft/*.a
-
-*.o
-*.out
-*.a
-vscode/
-
+# Compiled executables
 ft_malcolm
+a.out
+
+# Object files and static libraries
+*.o
+*.a
+*.so
+
+# Debug symbols and core dumps
+*.dSYM/
+*.out
+core
+vgcore.*
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
