@@ -169,19 +169,16 @@ Everything else (socket fd, interface index, the four parsed addresses) is carri
 
 ```
 .
+├── libft/             # libft librery (ft_memcpy, ft_memset, …)
 ├── Makefile
-├── includes/
-│   └── ft_malcolm.h
-├── libft/                 # your libft (ft_memcpy, ft_memset, …)
-└── srcs/
-    ├── main.c             # flow, listen loop
-    ├── args.c             # parse + validate the 4 arguments
-    ├── net.c              # socket, interface discovery
-    ├── arp.c              # build / parse frames
-    └── signals.c          # SIGINT handler
+├── ft_malcolm.h
+├── main.c             # flow, listen loop
+├── args.c             # parse + validate the 4 arguments
+├── net.c              # socket, interface discovery
+├── arp.c              # build / parse frames
+├── message.c          # messages
+└── signals.c          # SIGINT handler
 ```
-
-*(Naming is free in this project; adjust to match your actual tree.)*
 
 ---
 
