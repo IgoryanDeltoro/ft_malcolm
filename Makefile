@@ -3,7 +3,9 @@ CFLAGS = -Wall -Wextra -Werror
 CC = cc -g
 RM = rm -rf
 
-LIBFT_DIR = ./libft
+OBJ_DIR = obj
+OBJ_B_DIR = obj_bonus
+LIBFT_DIR = libft
 LIBFT = $(LIBFT_DIR)/libft.a
 INCLUDES = -I$(LIBFT_DIR)
 LDFLAGS = -L$(LIBFT_DIR) -lft
@@ -15,21 +17,30 @@ SRC =  	main.c \
 		message.c \
 		signals.c \
 
-OBJ = $(SRC:%.c=%.o)
+OBJS = $(SRC:%.c=$(OBJ_DIR)/%.o)
+OBJS_B = $(SRC:%.c=$(OBJ_B_DIR)/%.o)
 
 all: $(NAME)
 
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
-$(NAME): $(LIBFT) $(OBJ)
-	$(CC) $(CFLAGS) $(OBJ) $(LDFLAGS) -o $(NAME) 
+$(NAME): $(LIBFT) $(OBJS)
+	$(CC) $(CFLAGS) $(OBJS) $(LDFLAGS) -o $(NAME) 
 
-%.o: %.c
+$(OBJ_DIR)/%.o: %.c
+	@mkdir -p $(OBJ_DIR)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $<  -o $@
 
+bonus: $(LIBFT) $(OBJS_B)
+	$(CC) $(CFLAGS) $(OBJS_B) $(LDFLAGS) -o $(NAME)
+
+$(OBJ_B_DIR)/%.o: %.c
+	@mkdir -p $(OBJ_B_DIR)
+	$(CC) $(CFLAGS) $(INCLUDES) -DBONUS -c $<  -o $@
+
 clean:
-	$(RM) $(OBJ)
+	$(RM) $(OBJ_DIR) $(OBJ_B_DIR)
 	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
@@ -38,5 +49,5 @@ fclean: clean
 
 re: fclean all
 
-.PHONY: all clean fclean re
+.PHONY: all bonus clean fclean re
 
