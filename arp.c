@@ -14,7 +14,6 @@ static int is_matching_request(struct arp_packet *frame, t_ctx *data) {
     return 1;
 }
 
-
 int wait_for_arp_request(int sock_fd, t_ctx *data) {
     uint8_t             buf[ETH_FRAME_LEN];
     ssize_t	            bytes;
@@ -41,6 +40,7 @@ int wait_for_arp_request(int sock_fd, t_ctx *data) {
 
         if (is_matching_request(frame, data)) {
             print_request_info(frame);
+            debug_print_arp_frame((struct arp_frame*)buf, data->isVarbose);
             break;
         }
     }
@@ -86,14 +86,14 @@ int send_arp_reply(int sock_fd, t_ctx *data) {
 
     // send enthernet frame
     printf("Now sending an ARP reply to the target address with spoofed source, please wait...\n");
-
     if (sendto(sock_fd, &reply, sizeof(struct arp_frame), 0, 
             (struct sockaddr *)&sll, sizeof(struct sockaddr_ll)) == -1)
     {
         error_message(errno, NULL, NULL);
 		return (-1);
     }
-
     printf("Sent an ARP reply packet, you may now check the arp table on the target.\n");
+    debug_print_arp_frame(&reply, data->isVarbose);
+
     return 0;
 }

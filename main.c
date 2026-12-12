@@ -5,9 +5,23 @@ int main (int c, char **args) {
     t_ctx data;
     int sock_fd;
 
+    ft_bzero(&data, sizeof(t_ctx));
+
+    #ifdef BONUS
+        printf("BONUS RUNNING\n");
+        data.isBonus = 1;
+        if (c == 6 && ft_strlen(args[1]) == 2 && ft_strncmp(args[1], "-v", 2) == 0) {
+            data.isVarbose = 1;
+            args = &args[1];
+            c = 5;
+        }
+    #endif
+
     if (c != 5) {
         error_message(errno, "error: bad input arguments!", NULL);
-        printf("Example:  ./ft_malcolm 10.12.35.255 ff:bb:ff:ff:ee:ff 10.12.10.22 10:dd:a1:ee:bb:ea\n");
+        data.isVarbose 
+        ? printf("Example:  ./ft_malcolm -v 10.12.35.255 ff:bb:ff:ff:ee:ff 10.12.10.22 10:dd:a1:ee:bb:ea\n")
+        : printf("Example:  ./ft_malcolm 10.12.35.255 ff:bb:ff:ff:ee:ff 10.12.10.22 10:dd:a1:ee:bb:ea\n");
         return 1;
     }
 
@@ -17,7 +31,6 @@ int main (int c, char **args) {
     }
 
     setup_signal();
-    ft_bzero(&data, sizeof(t_ctx));
 
     if (parse_arguments(&data, args) == -1) 
         return 1;
@@ -39,7 +52,6 @@ int main (int c, char **args) {
     }
 
     close(sock_fd);
-    // debug_print_arp_frame(&reply);
     printf("Exiting program...\n");
     return 0;
 }

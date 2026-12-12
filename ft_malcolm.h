@@ -44,6 +44,9 @@ typedef struct s_ctx {
     uint8_t       src_ip[4];        // arg 1 — the IP you impersonate
     uint8_t       tgt_mac[6];       // arg 4 — the victim's MAC
     uint8_t       tgt_ip[4];        // arg 3 — the victim's IP
+
+    int           isVarbose;
+    int           isBonus;
 } t_ctx;
 
 extern volatile sig_atomic_t g_stop;
@@ -56,6 +59,6 @@ int send_arp_reply(int sock_fd, t_ctx *data);
 int setup_signal();
 void error_message(int err, char *errMsg, char *errReason);
 void print_request_info(struct arp_packet *pkt);
-void debug_print_arp_frame(const struct arp_frame *frame);
+void debug_print_arp_frame(const struct arp_frame *frame, int isVarbose);
 
 #endif

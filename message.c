@@ -14,29 +14,31 @@ static void	print_ip(const char *label, const uint8_t ip[4]) {
 		printf("%s<invalid>\n", label);
 }
 
-void debug_print_arp_frame(const struct arp_frame *frame) {
-	printf("=== ETHERNET HEADER (14 bytes) ===\n");
-	print_mac("  Dst MAC   : ", frame->eth.dst_mac);
-	print_mac("  Src MAC   : ", frame->eth.src_mac);
-	printf("  EtherType : 0x%04x\n", ntohs(frame->eth.ethertype));
-	printf("=== ARP PAYLOAD (28 bytes) =======\n");
-	printf("  HTYPE     : %u\n", ntohs(frame->arp.htype));
-	printf("  PTYPE     : 0x%04x\n", ntohs(frame->arp.ptype));
-	printf("  HLEN      : %u\n", frame->arp.hlen);
-	printf("  PLEN      : %u\n", frame->arp.plen);
-	printf("  OPER      : %u (%s)\n", ntohs(frame->arp.oper),
-		ntohs(frame->arp.oper) == 1 ? "REQUEST" : "REPLY");
-	print_mac("  SHA (Src) : ", frame->arp.sha);
-	print_ip("  SPA (Src) : ", frame->arp.spa);
-	print_mac("  THA (Dst) : ", frame->arp.tha);
-	print_ip("  TPA (Dst) : ", frame->arp.tpa);
-	printf("==================================\n");
+void debug_print_arp_frame(const struct arp_frame *frame, int isVarbose) {
+	if (isVarbose) {
+		printf("=== ETHERNET HEADER (14 bytes) ===\n");
+		print_mac("  Dst MAC   : ", frame->eth.dst_mac);
+		print_mac("  Src MAC   : ", frame->eth.src_mac);
+		printf("  EtherType : 0x%04x\n", ntohs(frame->eth.ethertype));
+		printf("=== ARP PAYLOAD (28 bytes) =======\n");
+		printf("  HTYPE     : %u\n", ntohs(frame->arp.htype));
+		printf("  PTYPE     : 0x%04x\n", ntohs(frame->arp.ptype));
+		printf("  HLEN      : %u\n", frame->arp.hlen);
+		printf("  PLEN      : %u\n", frame->arp.plen);
+		printf("  OPER      : %u (%s)\n", ntohs(frame->arp.oper),
+			ntohs(frame->arp.oper) == 1 ? "REQUEST" : "REPLY");
+		print_mac("  SHA (Src) : ", frame->arp.sha);
+		print_ip("  SPA (Src) : ", frame->arp.spa);
+		print_mac("  THA (Dst) : ", frame->arp.tha);
+		print_ip("  TPA (Dst) : ", frame->arp.tpa);
+		printf("==================================\n");
+	}
 }
 
 void print_request_info(struct arp_packet *pkt) {
 	printf("An ARP request has been broadcast.\n");
-    print_ip("\tmac address of request: ", pkt->spa);
-	print_mac("\tIP address of request: ", pkt->tha);
+    print_mac("\tmac address of request: ", pkt->sha);
+	print_ip("\tIP address of request: ", pkt->spa);
 }
 
 void error_message(int err, char *errMsg, char *errReason) {
