@@ -51,26 +51,42 @@ static int mac_validation(uint8_t *mac_addr, char *mac_str) {
 
 static int parse_ip4(char *str, uint8_t out_ip[4], int allow_alternate) {
     struct in_addr  addr;
+    struct addrinfo hints;
+    struct addrinfo *res;
     in_addr_t       ip;
 
     if (!str || !out_ip) return -1;
-    
-    if (allow_alternate) {
-        if (ft_strncmp(str, "255.255.255.255", 15) == 0) {
-            ft_memset(out_ip, 0xFF, 4);
-            return 0;
-        }
 
-        ip = inet_addr(str);
-        if (ip == INADDR_NONE) return -1;
+    if (inet_pton(AF_INET, str, &addr) == 1) {
+        printf("inet_pton\n");
+        ft_memcpy(out_ip, &addr.s_addr, 4);
+        return 0;
+    }
+    
+    if (!allow_alternate) return -1;
+
+    ip = inet_addr(str);
+    if (ip != INADDR_NONE) {
+        printf("inet_addr\n");
+
         ft_memcpy(out_ip, &ip, 4);
         return 0;
     }
 
-    if (inet_pton(AF_INET, str, &addr) <= 0) 
-        return -1;
-    ft_memcpy(out_ip, &addr.s_addr, 4);
-    return 0;
+    res = NULL;
+    ft_memset(&hints, 0, sizeof(hints));
+    hints.ai_family = AF_INET;
+    hints.ai_socktype = SOCK_RAW;
+
+    if (getaddrinfo(str, NULL, &hints, &res) == 0) {
+        printf("getaddrinfo\n");
+        struct sockaddr_in  *ipv4 = (struct sockaddr_in  *)res->ai_addr; 
+        ft_memcpy(out_ip, &ipv4->sin_addr.s_addr, 4);
+        freeaddrinfo(res);
+        return 0;
+    }
+
+    return -1;
 }
 
 int parse_arguments(t_ctx *data, char **args) {

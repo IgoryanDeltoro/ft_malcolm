@@ -8,7 +8,11 @@
 # include <net/if.h>
 # include <arpa/inet.h>
 # include <errno.h>
+# include <sys/socket.h>
+# include <sys/types.h>
 # include <signal.h>
+#include <netdb.h>
+#include <arpa/inet.h>
 
 # define _POSIX_C_SOURCE 200809L
 
@@ -59,6 +63,7 @@ int send_arp_reply(int sock_fd, t_ctx *data);
 int setup_signal();
 void error_message(int err, char *errMsg, char *errReason);
 void print_request_info(struct arp_packet *pkt);
+void print_ip(const char *label, const uint8_t ip[4]);
 void debug_print_arp_frame(const struct arp_frame *frame, int isVarbose);
 
 #endif
