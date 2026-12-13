@@ -8,7 +8,7 @@ int main (int c, char **args) {
     ft_bzero(&data, sizeof(t_ctx));
 
     #ifdef BONUS
-        printf("BONUS RUNNING\n");
+        printf("BONUS IS RUNNING\n");
         data.isBonus = 1;
         if (c == 6 && ft_strlen(args[1]) == 2 && ft_strncmp(args[1], "-v", 2) == 0) {
             data.isVarbose = 1;

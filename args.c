@@ -49,13 +49,39 @@ static int mac_validation(uint8_t *mac_addr, char *mac_str) {
     return 0;
 }
 
+static int parse_ip4(char *str, uint8_t out_ip[4], int allow_alternate) {
+    struct in_addr  addr;
+    in_addr_t       ip;
+
+    if (!str || !out_ip) return -1;
+    
+    if (allow_alternate) {
+        if (ft_strncmp(str, "255.255.255.255", 15) == 0) {
+            ft_memset(out_ip, 0xFF, 4);
+            return 0;
+        }
+
+        ip = inet_addr(str);
+        if (ip == INADDR_NONE) return -1;
+        ft_memcpy(out_ip, &ip, 4);
+        return 0;
+    }
+
+    if (inet_pton(AF_INET, str, &addr) <= 0) 
+        return -1;
+    ft_memcpy(out_ip, &addr.s_addr, 4);
+    return 0;
+}
+
 int parse_arguments(t_ctx *data, char **args) {
-    // pars and validate IPv4
-    if (inet_pton(AF_INET, args[1], data->src_ip) <= 0) {
+    if (!data) return -1;
+
+    //parce and validate either IPv4 or alternate IPv4 
+    if (parse_ip4(args[1], data->src_ip, data->isBonus) == -1) {
         error_message(errno, "unknown host or invalid IP address: ", args[1]);
         return -1;
     }
-    if (inet_pton(AF_INET, args[3], data->tgt_ip) <= 0) {
+    if (parse_ip4(args[3], data->tgt_ip, data->isBonus) == -1) {
         error_message(errno, "unknown host or invalid IP address: ", args[3]);
         return -1;
     }
