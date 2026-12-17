@@ -1,11 +1,13 @@
 #include "ft_malcolm.h"
 
-static void	print_mac(const char *label, const uint8_t mac[6]) {
+static void	print_mac(const char *label, const uint8_t mac[6])
+{
 	printf("%s%02x:%02x:%02x:%02x:%02x:%02x\n", label,
 		mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
 }
 
-static void	print_ip(const char *label, const uint8_t ip[4]) {
+static void	print_ip(const char *label, const uint8_t ip[4])
+{
 	char	buf[INET_ADDRSTRLEN];
 
 	if (inet_ntop(AF_INET, ip, buf, INET_ADDRSTRLEN))
@@ -14,8 +16,10 @@ static void	print_ip(const char *label, const uint8_t ip[4]) {
 		printf("%s<invalid>\n", label);
 }
 
-void debug_print_arp_frame(const struct arp_frame *frame, int isVarbose) {
-	if (isVarbose) {
+void	debug_print_arp_frame(const struct arp_frame *frame, int isVarbose)
+{
+	if (isVarbose)
+	{
 		printf("=== ETHERNET HEADER (14 bytes) ===\n");
 		print_mac("  Dst MAC   : ", frame->eth.dst_mac);
 		print_mac("  Src MAC   : ", frame->eth.src_mac);
@@ -35,18 +39,25 @@ void debug_print_arp_frame(const struct arp_frame *frame, int isVarbose) {
 	}
 }
 
-void print_request_info(struct arp_packet *pkt) {
+void	print_request_info(struct arp_packet *pkt)
+{
 	printf("An ARP request has been broadcast.\n");
-    print_mac("\tmac address of request: ", pkt->sha);
+	print_mac("\tmac address of request: ", pkt->sha);
 	print_ip("\tIP address of request: ", pkt->spa);
 }
 
-void error_message(int err, char *errMsg, char *errReason) {
-    printf("ft_malcolm: ");
-    if (errMsg || errReason) {
-        if (errMsg)  printf("%s", errMsg);
-        errReason ? printf("(%s)\n", errReason) : printf("\n");
-    }
-    else
-        if (err > 0 ) printf("%s\n", strerror(errno));
+void	error_message(int err, char *errMsg, char *errReason)
+{
+	printf("ft_malcolm: ");
+	if (errMsg || errReason)
+	{
+		if (errMsg)
+			printf("%s", errMsg);
+		if (errReason)
+			printf("(%s)\n", errReason);
+		else
+			printf("\n");
+	}
+	else if (err > 0)
+		printf("%s\n", strerror(errno));
 }

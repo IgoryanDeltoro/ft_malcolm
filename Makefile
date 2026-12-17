@@ -39,15 +39,29 @@ $(OBJ_B_DIR)/%.o: %.c
 	@mkdir -p $(OBJ_B_DIR)
 	$(CC) $(CFLAGS) $(INCLUDES) -DBONUS -c $<  -o $@
 
+TEST_SRCS = args.c message.c signals.c
+TFLAGS = -Wall -Wextra -Werror -fsanitize=address,undefined
+
+test: $(LIBFT)
+	$(CC) $(TFLAGS) $(INCLUDES) tests/test_mandatory.c $(TEST_SRCS) \
+		$(LDFLAGS) -o tests/test_mandatory
+	./tests/test_mandatory
+
+test_bonus: $(LIBFT)
+	$(CC) $(TFLAGS) $(INCLUDES) tests/test_bonus.c $(TEST_SRCS) \
+		$(LDFLAGS) -o tests/test_bonus
+	./tests/test_bonus
+
 clean:
 	$(RM) $(OBJ_DIR) $(OBJ_B_DIR)
 	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
 	$(RM) $(NAME)
+	$(RM) tests/test_mandatory tests/test_bonus
 	$(MAKE) -C $(LIBFT_DIR) fclean
 
 re: fclean all
 
-.PHONY: all bonus clean fclean re
+.PHONY: all bonus clean fclean re test test_bonus
 
