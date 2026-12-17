@@ -29,10 +29,7 @@ int	wait_for_arp_request(int sock_fd, t_ctx *data)
 		if (bytes == -1)
 		{
 			if (errno == EINTR && g_stop)
-			{
-				error_message(errno, "was forcibly terminated!", NULL);
 				return (-1);
-			}
 			error_message(errno, NULL, NULL);
 			return (-1);
 		}
@@ -46,6 +43,8 @@ int	wait_for_arp_request(int sock_fd, t_ctx *data)
 			break ;
 		}
 	}
+	if (g_stop)
+		return (-1);
 	return (0);
 }
 
@@ -78,7 +77,7 @@ int	send_arp_reply(int sock_fd, t_ctx *data)
 	build_arp_reply(&reply, data);
 	ft_bzero(&sll, sizeof(struct sockaddr_ll));
 	sll.sll_family = AF_PACKET;
-	sll.sll_protocol = htons(ETH_P_IP);
+	sll.sll_protocol = htons(ETH_P_ARP);
 	sll.sll_ifindex = data->ifindex;
 	sll.sll_pkttype = PACKET_MULTICAST;
 	sll.sll_halen = 6;

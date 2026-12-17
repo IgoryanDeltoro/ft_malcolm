@@ -59,5 +59,5 @@ void	error_message(int err, char *errMsg, char *errReason)
 			printf("\n");
 	}
 	else if (err > 0)
-		printf("%s\n", strerror(errno));
+		printf("%s\n", strerror(err));
 }
